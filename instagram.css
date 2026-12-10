@@ -1,0 +1,13 @@
+/* Home: some feed, stories e sugestões */
+html.foco-home main,
+html.foco-home [role="main"] {
+  display: none !important;
+}
+
+/* Remove Explorar e Reels do menu */
+html.foco-on a[href="/explore/"],
+html.foco-on a[href="/explore"],
+html.foco-on a[href="/reels/"],
+html.foco-on a[href="/reels"] {
+  display: none !important;
+}

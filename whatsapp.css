@@ -1,0 +1,28 @@
+/* Lista de conversas escondida enquanto a busca estiver vazia */
+html.wpp-on:not(.wpp-searching):not(.wpp-off) #pane-side,
+html.wpp-on:not(.wpp-searching):not(.wpp-off) #pane-side * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.wpp-hint {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  text-align: center;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 15px;
+  color: #667781;
+  pointer-events: none;
+}
+
+html.wpp-searching .wpp-hint,
+html.wpp-off .wpp-hint {
+  display: none !important;
+}
+
+[data-wpp-hide="1"] {
+  display: none !important;
+}

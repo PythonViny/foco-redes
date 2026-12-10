@@ -1,0 +1,21 @@
+/* Evita o "flash" do feed enquanto o script ainda está achando o botão */
+html.lkf-on:not(.lkf-ready) main,
+html.lkf-on:not(.lkf-ready) aside {
+  visibility: hidden !important;
+}
+
+[data-lkf-hide="1"] {
+  display: none !important;
+}
+
+.lkf-fallback-btn {
+  display: inline-block;
+  margin: 24px auto;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #0a66c2;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+}

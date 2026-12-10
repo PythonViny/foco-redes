@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Foco Redes: sem feed infinito",
+  "version": "3.0.0",
+  "description": "Esconde o feed do LinkedIn, Facebook e Instagram e as conversas do WhatsApp Web até você pesquisar. Deixa só o que importa.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Foco Redes",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "content_scripts": [
+    { "matches": ["https://www.linkedin.com/*"], "css": ["linkedin.css"], "js": ["linkedin.js"], "run_at": "document_start" },
+    { "matches": ["https://www.facebook.com/*"], "css": ["panel.css", "facebook.css"], "js": ["facebook.js"], "run_at": "document_start" },
+    { "matches": ["https://www.instagram.com/*"], "css": ["panel.css", "instagram.css"], "js": ["instagram.js"], "run_at": "document_start" },
+    { "matches": ["https://web.whatsapp.com/*"], "css": ["whatsapp.css"], "js": ["whatsapp.js"], "run_at": "document_start" }
+  ]
+}

@@ -1,0 +1,15 @@
+/* Home: some feed, coluna direita, menu lateral */
+html.foco-home [role="main"],
+html.foco-home [role="feed"],
+html.foco-home [role="complementary"],
+html.foco-home [role="navigation"]:not([role="banner"] *) {
+  display: none !important;
+}
+
+/* Atalhos que levam a feeds de vídeo */
+html.foco-on a[href*="facebook.com/watch"], html.foco-on a[href^="/watch"],
+html.foco-on a[href*="facebook.com/reel"], html.foco-on a[href^="/reel"],
+html.foco-on a[href*="facebook.com/gaming"], html.foco-on a[href^="/gaming"],
+html.foco-on a[href*="facebook.com/stories"], html.foco-on a[href^="/stories"] {
+  display: none !important;
+}
