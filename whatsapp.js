@@ -50,8 +50,10 @@ chrome.storage.sync.get({ whatsapp: true }, (cfg) => {
     for (const el of cands) {
       if (el.hasAttribute('data-wpp-hide')) continue;
       if (el.closest('#pane-side, #main, [role="dialog"], dialog, [aria-modal="true"], .wpp-hint')) continue;
-      const label = norm(el.getAttribute('aria-label')) || (el.innerText && el.innerText.length < 20 ? norm(el.innerText) : '');
-      if (!label || !HIDE_LABELS.has(label)) continue;
+      const label = norm(el.getAttribute('aria-label')) || (el.innerText && el.innerText.length < 40 ? norm(el.innerText) : '');
+      if (!label) continue;
+      const base = label.replace(/\s+\d+$/, ''); // "grupos 1" -> "grupos"
+      if (!HIDE_LABELS.has(base) && !/\bmeta ai\b/.test(label)) continue;
       const li = el.closest('li');
       (li && !li.querySelector('#pane-side') ? li : el).setAttribute('data-wpp-hide', '1');
     }

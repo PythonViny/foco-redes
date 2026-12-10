@@ -5,9 +5,9 @@ html.foco-home [role="main"] {
 }
 
 /* Remove Explorar e Reels do menu */
-html.foco-on a[href="/explore/"],
-html.foco-on a[href="/explore"],
-html.foco-on a[href="/reels/"],
-html.foco-on a[href="/reels"] {
+html.foco-on a[href^="/explore"],
+html.foco-on a[href^="/reels"],
+html.foco-on a[href*="instagram.com/explore"],
+html.foco-on a[href*="instagram.com/reels"] {
   display: none !important;
 }
